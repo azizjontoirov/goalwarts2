@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOALWARTS — Havaskor Futbol Tizimi</title>
+  <link rel="icon" type="image/jpeg" href="/static/goalwarts2.jpg" />
+  <link rel="apple-touch-icon" href="/static/goalwarts2.jpg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Qisqa xabarnoma -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- ==================== BIRINCHI TASHRIF INTRO SPLASH ==================== -->
+  <div id="introSplash" class="intro-splash hidden" aria-label="Xush kelibsiz">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-center">
+      <div class="intro-logo-wrap">
+        <img
+          src="/static/goalwarts2.jpg"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/goalwarts-logo.jpg';}"
+          alt="GOALWARTS gerbi"
+          class="intro-logo"
+          width="180"
+          height="180"
+        />
+      </div>
+      <div class="intro-type-line">
+        <span id="introTypeText"></span><span class="type-caret" aria-hidden="true">|</span>
+      </div>
+    </div>
+    <button id="introSkipBtn" type="button" class="intro-skip-btn">O‘tkazib yuborish</button>
+  </div>
+
+  <!-- ==================== 1-SAHIFA: FIFA ID + XGOAL KIRISH SAHIFASI ==================== -->
+  <section id="authScreen" class="auth-screen" aria-label="Tizimga kirish sahifasi">
+    <div class="auth-bg-photo" aria-hidden="true"></div>
+    <div class="auth-bg-scrim" aria-hidden="true"></div>
+
+    <div class="auth-stage">
+      <!-- Chap tomon: Katta GOALWARTS brend + XGOAL uslubidagi hero va mehmon tugmasi -->
+      <div class="auth-hero-col">
+        <div class="auth-brand-top anim-rise" style="--delay: 60ms">
+          <img
+            src="/static/goalwarts2.jpg"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/goalwarts-logo.jpg';}"
+            alt="GOALWARTS gerbi"
+            class="auth-brand-logo"
+            width="72"
+            height="72"
+          />
+          <div class="auth-brand-meta">
+            <span class="auth-brand-name">GOALWARTS</span>
+            <span class="auth-brand-sub">Havaskor Futbol Tizimi</span>
+          </div>
+        </div>
+
+        <div class="auth-hero-copy">
+          <div class="hero-badge anim-rise" style="--delay: 120ms">
+            Samarqand havaskor futbolining yangi uyi
+          </div>
+
+          <h1 class="auth-hero-title anim-rise" style="--delay: 190ms">
+            <span class="hero-type-row">
+              <span id="heroTypeText">Salom, futbol muxlisi!</span><span class="type-caret" aria-hidden="true">|</span>
+            </span>
+            <em class="hero-em-line">GOALWARTS bilan maydonga chiqing</em>
+          </h1>
+
+          <p class="auth-hero-desc anim-rise" style="--delay: 260ms">
+            Jonli turnir jadvali, uchrashuv natijalari, chempionlik poygasi va har bir klubning interaktiv 2D maydondagi tarkibi bitta zamonaviy sport platformasida.
+          </p>
+
+          <div class="hero-cta-row anim-rise" style="--delay: 340ms">
+            <button id="continueGuestBtn" type="button" class="btn btn-hero-cta">
+              <span>Mehmon sifatida ko‘rish</span>
+              <span class="cta-arrow-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="hero-clubs-proof">
+              <div id="heroCrestStack" class="hero-crest-stack" aria-hidden="true"></div>
+              <span id="heroCrestCount" class="hero-crest-count">Klublar yuklanmoqda...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pastki suzuvchi "Navbatdagi o'yin" shaffof kartasi -->
+        <div id="heroNextMatchCard" class="hero-next-card hidden anim-rise" style="--delay: 420ms"></div>
+      </div>
+
+      <!-- O'ng tomon: FIFA ID uslubidagi shaffof oynali autentifikatsiya paneli -->
+      <div class="auth-glass-col">
+        <div class="auth-glass-wrap anim-glass-in">
+          <div class="glass-slats glass-slats-left" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="glass-slats glass-slats-right" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="auth-glass-card">
+            <div class="auth-glass-id">
+              <img
+                src="/static/goalwarts2.jpg"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/goalwarts-logo.jpg';}"
+                alt=""
+                class="glass-mini-logo"
+                width="28"
+                height="28"
+              />
+              <span>GOALWARTS ID</span>
+            </div>
+
+            <div class="auth-card-head">
+              <h2 id="authHeading" class="auth-heading">Hisobga kirish</h2>
+              <p id="authSubheading" class="auth-sub">Musobaqalar va jonli jadvalga kirish uchun tizimga kiring</p>
+            </div>
+
+            <div id="authTabs" class="auth-tabs" role="tablist">
+              <button id="authTabLogin" type="button" class="auth-tab active" data-auth-tab="login">Kirish</button>
+              <button id="authTabRegister" type="button" class="auth-tab" data-auth-tab="register">Ro‘yxatdan o‘tish</button>
+            </div>
+
+            <!-- Google & Facebook orqali kirish -->
+            <div id="socialAuthBlock">
+              <div class="social-grid">
+                <button id="googleLoginBtn" type="button" class="btn btn-social">
+                  <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+                    <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+                    <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+                    <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button id="facebookLoginBtn" type="button" class="btn btn-social">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="#1877F2" />
+                    <path fill="#ffffff" d="M13.5 19.5V12.8H15.7L16.1 10.1H13.5V8.4C13.5 7.6 13.7 7.1 14.9 7.1H16.2V4.7C15.9 4.7 15.1 4.6 14.2 4.6C12.2 4.6 10.8 5.8 10.8 8.1V10.1H8.5V12.8H10.8V19.5H13.5Z" />
+                  </svg>
+                  <span>Facebook</span>
+                </button>
+              </div>
+              <div id="authDivider" class="auth-divider">
+                <span>yoki email bilan</span>
+              </div>
+            </div>
+
+            <!-- Aniq inline xatolik va muvaffaqiyat bloklari -->
+            <div id="authErrorBox" class="auth-error-box hidden" role="alert">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span id="authErrorText"></span>
+            </div>
+
+            <div id="authSuccessBox" class="auth-success-box hidden" role="status">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span id="authSuccessText"></span>
+            </div>
+
+            <!-- 1. Kirish formasi -->
+            <form id="loginForm" class="auth-form auth-panel-anim">
+              <div class="glass-field">
+                <label for="loginUsername">Foydalanuvchi nomi</label>
+                <input type="text" id="loginUsername" placeholder="Foydalanuvchi nomini kiriting" autocomplete="username" required />
+              </div>
+              <div class="glass-field">
+                <label for="loginPassword">Parol</label>
+                <div class="pwd-input-wrap">
+                  <input type="password" id="loginPassword" placeholder="Parolni kiriting" autocomplete="current-password" required />
+                  <button type="button" class="pwd-eye-btn" data-toggle-pwd="loginPassword" aria-label="Parolni ko‘rsatish" aria-pressed="false">
+                    <svg class="icon eye-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="icon eye-icon-hide hidden" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+                <div id="loginCapsWarn" class="caps-warn-note hidden" role="status">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  <span>Diqqat: Caps Lock yoqilgan!</span>
+                </div>
+              </div>
+              <div class="forgot-link-row">
+                <button id="forgotPasswordLink" type="button" class="glass-link-btn">Parolni unutdingizmi?</button>
+              </div>
+              <button type="submit" class="btn btn-auth-primary btn-shimmer btn-block">Davom etish</button>
+            </form>
+
+            <!-- 2. Ro'yxatdan o'tish formasi (ixcham 2 ustunli, skrollsiz va suzuvchi parol oynasi bilan) -->
+            <form id="registerForm" class="auth-form auth-panel-anim hidden">
+              <div class="auth-fields-grid">
+                <div class="glass-field">
+                  <label for="regUsername">Foydalanuvchi nomi</label>
+                  <input type="text" id="regUsername" placeholder="Kamida 3 ta belgi" autocomplete="username" required />
+                </div>
+                <div class="glass-field">
+                  <label for="regEmail">Elektron pochta</label>
+                  <input type="email" id="regEmail" placeholder="nom@example.uz" autocomplete="email" required />
+                </div>
+              </div>
+
+              <div class="auth-fields-row-anchor">
+                <div class="auth-fields-grid">
+                  <div class="glass-field">
+                    <label for="regPassword">Parol</label>
+                    <div class="pwd-input-wrap">
+                      <input type="password" id="regPassword" placeholder="Kamida 6 ta belgi" autocomplete="new-password" required />
+                      <button type="button" class="pwd-eye-btn" data-toggle-pwd="regPassword" aria-label="Parolni ko‘rsatish" aria-pressed="false">
+                        <svg class="icon eye-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <svg class="icon eye-icon-hide hidden" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                          <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="glass-field">
+                    <label for="regPasswordConfirm">Parolni tasdiqlang</label>
+                    <div class="pwd-input-wrap">
+                      <input type="password" id="regPasswordConfirm" placeholder="Qayta kiriting" autocomplete="new-password" required />
+                      <button type="button" class="pwd-eye-btn" data-toggle-pwd="regPasswordConfirm" aria-label="Parolni ko‘rsatish" aria-pressed="false">
+                        <svg class="icon eye-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <svg class="icon eye-icon-hide hidden" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                          <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Parol yozilayotganda pastdan suzib chiquvchi qoidalar oynasi (sahifani surmaydi va skroll chiqarmaydi) -->
+                <div id="regPwdDrawer" class="pwd-drawer" aria-live="polite">
+                  <div class="pwd-drawer-inner">
+                    <div id="regPwdStrengthWrap" class="pwd-rules-box">
+                      <div class="pwd-strength-head">
+                        <span>Parol ishonchliligi:</span>
+                        <strong id="regPwdStrengthLabel" class="pwd-strength-label">Zaif</strong>
+                      </div>
+                      <div id="regPwdMeter" class="pwd-meter-bars" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                      </div>
+                      <ul id="regPwdRulesList" class="pwd-rules-grid">
+                        <li data-rule="min6"><i class="rule-dot"></i><span>Kamida 6 ta belgi</span></li>
+                        <li data-rule="len8"><i class="rule-dot"></i><span>8+ belgi (tavsiya)</span></li>
+                        <li data-rule="case"><i class="rule-dot"></i><span>Katta va kichik harf</span></li>
+                        <li data-rule="numSym"><i class="rule-dot"></i><span>Raqam va maxsus belgi</span></li>
+                      </ul>
+                      <div id="regPwdWarn" class="pwd-warn-msg hidden" role="status"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pwd-status-inline">
+                <div id="regCapsWarn" class="caps-warn-note hidden" role="status">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  <span>Diqqat: Caps Lock yoqilgan!</span>
+                </div>
+                <div id="regConfirmHint" class="pwd-match-hint hidden" role="status"></div>
+              </div>
+
+              <p class="role-notice">
+                Yangi hisoblar Muxlis rolida ochiladi (Tashkilotchi rolini admin beradi).
+              </p>
+              <button type="submit" class="btn btn-auth-primary btn-shimmer btn-block">Ro‘yxatdan o‘tish</button>
+            </form>
+
+            <!-- 3. Parolni tiklash paneli (2 bosqichli) -->
+            <div id="forgotPanel" class="auth-panel-anim hidden">
+              <form id="forgotRequestForm" class="auth-form">
+                <div class="glass-field">
+                  <label for="forgotEmail">Ro‘yxatdan o‘tgan elektron pochta</label>
+                  <input type="email" id="forgotEmail" placeholder="nom@example.uz" required />
+                </div>
+                <button type="submit" class="btn btn-auth-primary btn-shimmer btn-block">Kod yuborish</button>
+              </form>
+
+              <form id="forgotResetForm" class="auth-form hidden">
+                <p id="forgotInfo" class="forgot-info-text"></p>
+                <div id="forgotDemoCode" class="forgot-demo-box hidden"></div>
+                <div class="glass-field">
+                  <label for="forgotCode">6 xonali tasdiqlash kodi</label>
+                  <input type="text" id="forgotCode" inputmode="numeric" maxlength="6" placeholder="000000" required />
+                </div>
+                <div class="auth-fields-row-anchor">
+                  <div class="auth-fields-grid">
+                    <div class="glass-field">
+                      <label for="forgotNewPassword">Yangi parol</label>
+                      <div class="pwd-input-wrap">
+                        <input type="password" id="forgotNewPassword" placeholder="Kamida 6 ta belgi" autocomplete="new-password" required />
+                        <button type="button" class="pwd-eye-btn" data-toggle-pwd="forgotNewPassword" aria-label="Parolni ko‘rsatish" aria-pressed="false">
+                          <svg class="icon eye-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                          <svg class="icon eye-icon-hide hidden" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="glass-field">
+                      <label for="forgotNewPasswordConfirm">Parolni tasdiqlang</label>
+                      <div class="pwd-input-wrap">
+                        <input type="password" id="forgotNewPasswordConfirm" placeholder="Qayta kiriting" autocomplete="new-password" required />
+                        <button type="button" class="pwd-eye-btn" data-toggle-pwd="forgotNewPasswordConfirm" aria-label="Parolni ko‘rsatish" aria-pressed="false">
+                          <svg class="icon eye-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                          <svg class="icon eye-icon-hide hidden" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="forgotPwdDrawer" class="pwd-drawer" aria-live="polite">
+                    <div class="pwd-drawer-inner">
+                      <div id="forgotPwdStrengthWrap" class="pwd-rules-box">
+                        <div class="pwd-strength-head">
+                          <span>Parol ishonchliligi:</span>
+                          <strong id="forgotPwdStrengthLabel" class="pwd-strength-label">Zaif</strong>
+                        </div>
+                        <div id="forgotPwdMeter" class="pwd-meter-bars" aria-hidden="true">
+                          <span></span><span></span><span></span><span></span>
+                        </div>
+                        <ul id="forgotPwdRulesList" class="pwd-rules-grid">
+                          <li data-rule="min6"><i class="rule-dot"></i><span>Kamida 6 ta belgi</span></li>
+                          <li data-rule="len8"><i class="rule-dot"></i><span>8+ belgi (tavsiya)</span></li>
+                          <li data-rule="case"><i class="rule-dot"></i><span>Katta va kichik harf</span></li>
+                          <li data-rule="numSym"><i class="rule-dot"></i><span>Raqam va maxsus belgi</span></li>
+                        </ul>
+                        <div id="forgotPwdWarn" class="pwd-warn-msg hidden" role="status"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pwd-status-inline">
+                  <div id="forgotCapsWarn" class="caps-warn-note hidden" role="status">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    <span>Diqqat: Caps Lock yoqilgan!</span>
+                  </div>
+                  <div id="forgotConfirmHint" class="pwd-match-hint hidden" role="status"></div>
+                </div>
+                <button type="submit" class="btn btn-auth-primary btn-shimmer btn-block">Parolni yangilash</button>
+              </form>
+
+              <div class="forgot-back-row">
+                <button id="forgotBackBtn" type="button" class="glass-link-btn">Kirishga qaytish</button>
+              </div>
+            </div>
+
+            <!-- Yig'iladigan Demo hisoblar (faqat DEBUG=True bo'lganda ko'rinadi) -->
+            <div id="demoAccountsWrap" class="demo-accounts-wrap hidden">
+              <button id="demoToggleBtn" type="button" class="demo-toggle-link">
+                Demo hisoblar
+              </button>
+              <div id="demoButtonsList" class="glass-quick-login hidden">
+                <span class="glass-quick-label">Sinov kirish:</span>
+                <div class="glass-quick-links">
+                  <button type="button" class="glass-link-btn" data-demo-user="admin" data-demo-pass="admin123">Admin</button>
+                  <span class="glass-sep">|</span>
+                  <button type="button" class="glass-link-btn" data-demo-user="organizer" data-demo-pass="org123">Tashkilotchi</button>
+                  <span class="glass-sep">|</span>
+                  <button type="button" class="glass-link-btn" data-demo-user="viewer" data-demo-pass="viewer123">Muxlis</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="authSwitchLine" class="auth-switch-line">
+              <span>Hisobingiz yo‘qmi?</span>
+              <button type="button" class="auth-switch-btn" data-auth-tab="register">Ro‘yxatdan o‘ting</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ASOSIY SPORT PLATFORMASI (LIGHT THEME + MAYIN STADION FONI) ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <div class="app-stadium-backdrop" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="brandHomeLink">
+          <img
+            src="/static/goalwarts2.jpg"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/goalwarts-logo.jpg';}"
+            alt="GOALWARTS gerbi"
+            class="brand-logo-img"
+            width="44"
+            height="44"
+          />
+          <span class="brand-text">
+            <span class="brand-name">GOALWARTS</span>
+            <span class="brand-sub">Havaskor Futbol Tizimi</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Asosiy navigatsiya">
+          <button id="navCompetition" type="button" class="nav-link active" data-view="competition">
+            Bosh sahifa
+          </button>
+          <button id="navTeams" type="button" class="nav-link" data-view="teams">
+            Jamoalar
+          </button>
+          <button id="navFanZone" type="button" class="nav-link" data-view="fanZone">
+            O‘yinlar zonasi
+          </button>
+          <button id="navManageBtn" type="button" class="nav-link nav-link-manage hidden">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Boshqaruv</span>
+          </button>
+          <span id="navIndicator" class="nav-indicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="header-auth">
+          <button id="openQuickSearchBtn" type="button" class="header-search-btn" title="Tezkor qidiruv (Ctrl+K)" aria-label="Tezkor qidiruv">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span class="search-btn-label">Qidiruv</span>
+            <kbd class="search-kbd">Ctrl K</kbd>
+          </button>
+          <div id="userProfilePill" class="user-profile-pill">
+            <span id="userAvatarBadge" class="user-avatar-badge" aria-hidden="true">M</span>
+            <span id="userNameDisplay" class="user-name">Muxlis</span>
+            <span id="userRoleBadge" class="user-role-badge hidden"></span>
+          </div>
+          <button id="openAuthBtn" type="button" class="btn btn-primary btn-sm">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Kirish</span>
+          </button>
+          <button id="logoutBtn" type="button" class="btn btn-outline btn-sm hidden">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Chiqish</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container page-main">
+      <!-- Faqat organizer va admin uchun tezkor boshqaruv satri -->
+      <div id="managerBar" class="manager-bar hidden" aria-label="Musobaqa boshqaruvi">
+        <span class="manager-bar-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span>Tezkor boshqaruv:</span>
+        </span>
+        <button id="openUsersBtn" type="button" class="btn btn-outline btn-sm hidden">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Foydalanuvchilar</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-open-manage="team">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          <span>Jamoa qo‘shish</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-open-manage="player">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          <span>O‘yinchi qo‘shish</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-open-manage="tournament">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          <span>Turnir yaratish</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-manage="match">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          <span>Uchrashuv belgilash</span>
+        </button>
+      </div>
+
+      <!-- BO'LIM 1: BOSH SAHIFA (3-USTUNLI BROADCAST LIGHT PANEL) -->
+      <section id="viewCompetition" class="view-section">
+        <div class="broadcast-grid">
+          <!-- CHAP USTUN -->
+          <aside class="bento-left">
+            <article id="leaderHighlightCard" class="card reveal-card" style="--reveal-delay: 40ms">
+              <div class="card-header compact-head">
+                <h2 class="card-title">Tur yetakchisi</h2>
+                <span id="leaderSeasonTag" class="count-pill">2026</span>
+              </div>
+              <div id="leaderHighlightBody" class="leader-card-body">
+                <div class="empty-cell">Yuklanmoqda...</div>
+              </div>
+            </article>
+
+            <div class="sport-mini-pair reveal-card" style="--reveal-delay: 85ms">
+              <article class="card mini-metric-card">
+                <div class="mini-metric-top">
+                  <span class="mini-metric-title">Uchrashuvlar</span>
+                  <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </div>
+                <strong id="metricTotalMatches" class="mini-metric-val">0</strong>
+                <span id="metricMatchesSub" class="mini-metric-sub">0 rejalashtirilgan</span>
+              </article>
+
+              <article class="card mini-metric-card">
+                <div class="mini-metric-top">
+                  <span class="mini-metric-title">Gollar</span>
+                  <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polygon points="12,7.5 15.8,10.3 14.4,14.8 9.6,14.8 8.2,10.3" />
+                  </svg>
+                </div>
+                <strong id="metricTotalGoals" class="mini-metric-val">0</strong>
+                <span id="metricGoalsSub" class="mini-metric-sub">0.0 o‘rtacha</span>
+              </article>
+            </div>
+
+            <article id="titleRaceCard" class="card reveal-card" style="--reveal-delay: 130ms">
+              <div class="trophy-showcase-banner">
+                <img src="/static/img/cup-trophy.jpg" alt="" class="trophy-banner-img" loading="lazy" />
+                <div class="trophy-banner-scrim" aria-hidden="true"></div>
+                <div class="trophy-banner-copy">
+                  <span class="trophy-kicker">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                      <path d="M4 22h16" />
+                      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                    </svg>
+                    <span>Chempionlik poygasi</span>
+                  </span>
+                  <strong id="trophyTourLabel" class="trophy-tour-name">GOALWARTS Samarqand Kubogi</strong>
+                </div>
+              </div>
+              <div id="titleRaceList" class="race-list">
+                <div class="empty-cell">Yuklanmoqda...</div>
+              </div>
+            </article>
+
+            <article class="card reveal-card" style="--reveal-delay: 170ms">
+              <div class="card-header compact-head">
+                <h2 class="card-title">Robot bashorati</h2>
+              </div>
+              <div id="robotPredictionList" class="prediction-list">
+                <div class="empty-cell">Yuklanmoqda...</div>
+              </div>
+            </article>
+          </aside>
+
+          <!-- MARKAZIY USTUN -->
+          <div class="bento-center">
+            <article id="stadiumHeroCard" class="stadium-hero-card atmo-0 reveal-card" style="--reveal-delay: 60ms">
+              <div id="stadiumHeroBg" class="stadium-hero-bg" aria-hidden="true"></div>
+              <div id="stadiumHeroOverlay" class="stadium-hero-overlay" aria-hidden="true"></div>
+              <svg class="stadium-hero-beams" viewBox="0 0 800 280" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="90,0 240,280 20,280" fill="rgba(255,255,255,0.06)" />
+                <polygon points="710,0 780,280 560,280" fill="rgba(229,193,88,0.07)" />
+              </svg>
+              <div id="stadiumHeroContent" class="stadium-hero-content">
+                <div class="hero-loading">Markaziy uchrashuv yuklanmoqda...</div>
+              </div>
+            </article>
+
+            <article class="card reveal-card" style="--reveal-delay: 120ms">
+              <div class="card-header">
+                <div>
+                  <h1 class="card-title">GOALWARTS Turnir jadvali</h1>
+                  <p class="card-sub">Batafsil tahlil va 3D tarkib uchun istalgan klub qatoriga bosing</p>
+                </div>
+                <div class="toolbar-row">
+                  <select id="tournamentSelect" class="select-compact" aria-label="Turnirni tanlash"></select>
+                  <select id="scoringSelect" class="select-compact" aria-label="Hisoblash qoidasi">
+                    <option value="standard">Standart (3-1-0)</option>
+                    <option value="bonus">Bonus (3+ gol = +1)</option>
+                  </select>
+                  <button id="exportCsvBtn" type="button" class="btn btn-outline btn-sm" title="Jadvalni CSV formatida yuklab olish">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="standings-table">
+                  <thead>
+                    <tr>
+                      <th class="col-pos">#</th>
+                      <th>Klub</th>
+                      <th class="col-num" title="O'tkazilgan o'yinlar">O‘</th>
+                      <th class="col-num" title="G'alaba">G‘</th>
+                      <th class="col-num" title="Durang">D</th>
+                      <th class="col-num" title="Mag'lubiyat">M</th>
+                      <th class="col-num" title="Urilgan va o'tkazilgan gollar">Gollar</th>
+                      <th class="col-num" title="To'plar nisbati">T/N</th>
+                      <th class="col-form" title="Oxirgi o'yinlar formasi">Forma</th>
+                      <th class="col-pts" title="Ochko">Ochko</th>
+                    </tr>
+                  </thead>
+                  <tbody id="standingsBody">
+                    <tr><td colspan="10" class="empty-cell">Ma’lumotlar yuklanmoqda...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card-footnote">
+                <span class="legend-item"><i class="legend-bar legend-first"></i> Peshqadam</span>
+                <span class="legend-item"><i class="legend-bar legend-top"></i> Kuchli uchlik</span>
+                <span class="footnote-tip">Qator ustiga bosib klub ko‘rsatkichlari va 3D tarkibni oching</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- O'NG USTUN -->
+          <aside class="bento-right">
+            <article class="card reveal-card" style="--reveal-delay: 100ms">
+              <div class="card-header">
+                <h2 class="card-title">Uchrashuvlar</h2>
+                <div id="matchFilterGroup" class="segmented-control" role="tablist" aria-label="Uchrashuvlar filtri">
+                  <button type="button" class="seg-btn active" data-filter="all">
+                    Barchasi <span id="countAll" class="seg-count">0</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-filter="scheduled">
+                    Rejalashtirilgan <span id="countScheduled" class="seg-count">0</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-filter="finished">
+                    Tugagan <span id="countFinished" class="seg-count">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="matchesList" class="matches-list">
+                <div class="empty-cell">Uchrashuvlar yuklanmoqda...</div>
+              </div>
+            </article>
+
+            <article class="card reveal-card" style="--reveal-delay: 180ms">
+              <div class="card-header compact-head">
+                <h2 class="card-title">So‘nggi yangiliklar</h2>
+                <button id="refreshNotifBtn" type="button" class="icon-btn" title="Yangilash" aria-label="Yangiliklarni yangilash">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10" />
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                  </svg>
+                </button>
+              </div>
+              <ul id="newsList" class="news-list">
+                <li class="empty-cell">Hozircha yangiliklar yo‘q</li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- BO'LIM 2: ZAMONAVIY JAMOALAR VITRINASI -->
+      <section id="viewTeams" class="view-section hidden">
+        <div class="section-hero-head card reveal-card">
+          <div>
+            <h1 class="card-title">Ishtirokchi klublar va tarkiblar</h1>
+            <p class="card-sub">Har bir jamoaning asosiy 5 lik 3D tarkibi, zaxira o‘rindig‘i va joriy mavsum natijalari</p>
+          </div>
+          <div class="toolbar-row">
+            <span id="teamsCountBadge" class="count-pill">0 ta jamoa</span>
+            <button id="teamsAddClubBtn" type="button" class="btn btn-primary btn-sm hidden" data-open-manage="team">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+              <span>Yangi jamoa</span>
+            </button>
+          </div>
+        </div>
+        <div id="teamsGrid" class="teams-grid">
+          <div class="empty-cell">Jamoalar yuklanmoqda...</div>
+        </div>
+      </section>
+
+      <!-- BO'LIM 3: O'YINLAR ZONASI — GOALWARTS FAN GAME-SYSTEM -->
+      <section id="viewFanZone" class="view-section hidden" aria-label="GOALWARTS O‘yinlar zonasi">
+        <!-- 1. Muxlis Balansi, Daraja va 7 Kunlik Mukofot -->
+        <div class="game-top-grid">
+          <article class="card game-hud-card reveal-card">
+            <div class="game-hud-bg" aria-hidden="true"></div>
+            <div class="game-hud-scrim" aria-hidden="true"></div>
+            <div class="game-hud-content">
+              <div class="game-hud-head">
+                <div class="game-tier-wrap">
+                  <div id="gameTierEmblem" class="game-tier-emblem tier-bronze" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path d="M12 2l3 6 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.9 3 1.1-6.5L2.5 8.9 9 8z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="game-kicker">GOALWARTS Fan Profili</span>
+                    <div class="game-tier-row">
+                      <strong id="gameTierName" class="game-tier-title">Bronze</strong>
+                      <span id="gameUserRankPill" class="game-rank-pill">#6 o‘rin</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="game-coin-box">
+                  <span class="game-coin-label">Balansingiz</span>
+                  <div class="game-coin-val-wrap">
+                    <svg class="coin-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" fill="#eab308" stroke="#fef08a" stroke-width="1.6" />
+                      <circle cx="12" cy="12" r="6.5" fill="none" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="2 1.5" />
+                      <text x="12" y="15.2" text-anchor="middle" fill="#422006" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">GC</text>
+                    </svg>
+                    <strong id="gameCoinsValue" class="game-coins-num">500</strong>
+                    <span class="game-coin-unit">GC</span>
+                    <span id="coinGainPop" class="coin-gain-pop hidden" aria-live="polite"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="game-progress-wrap">
+                <div class="game-progress-labels">
+                  <span id="gameTierCurrentRange">Bronze (0 – 999 GC)</span>
+                  <span id="gameTierNextText">Silver darajasigacha 500 GC</span>
+                </div>
+                <div class="game-progress-track">
+                  <div id="gameTierFill" class="game-progress-fill" style="width: 50%"></div>
+                </div>
+              </div>
+
+              <div class="game-mini-stats">
+                <div class="game-stat-chip">
+                  <span class="game-stat-lbl">Penalti gollari</span>
+                  <strong id="gameStatGoals">0</strong>
+                </div>
+                <div class="game-stat-chip">
+                  <span class="game-stat-lbl">Bashoratlar</span>
+                  <strong id="gameStatPreds">0</strong>
+                </div>
+                <div class="game-stat-chip">
+                  <span class="game-stat-lbl">Kunlik zanjir</span>
+                  <strong id="gameStatStreak">0 / 7</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card daily-reward-card reveal-card" style="--reveal-delay: 70ms">
+            <div class="card-header compact-head">
+              <div>
+                <h2 class="card-title">Kunlik mukofot (7 kunlik zanjir)</h2>
+                <p id="dailySubtitle" class="card-sub">Har kuni kirib GOALWARTS Coin yig‘ing</p>
+              </div>
+              <button id="claimDailyBtn" type="button" class="btn btn-primary btn-sm btn-shimmer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+                <span id="claimDailyBtnText">Tangani olish (Claim)</span>
+              </button>
+            </div>
+            <div id="dailyRewardsGrid" class="daily-grid"></div>
+          </article>
+        </div>
+
+        <!-- 2. Penaltilar Seriyasi (Dobbyga qarshi) + Muxlislar Podiumi -->
+        <div class="game-arena-grid">
+          <article id="penaltyArenaCard" class="card penalty-arena-card reveal-card" style="--reveal-delay: 110ms">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Penaltilar seriyasi — Dobbyga qarshi</h2>
+                <p class="card-sub">To‘pdan darvoza tomon surib (swipe) tepin • Har gol +50 GC • Seriya g‘alabasi +150 GC</p>
+              </div>
+              <div class="penalty-hud-right">
+                <div id="penaltyDots" class="penalty-dots" aria-label="Zarbalar holati"></div>
+                <span id="penaltyScorePill" class="count-pill">Gol: 0 • Dobby: 0</span>
+              </div>
+            </div>
+
+            <div id="penaltyStage" class="penalty-stage">
+              <img src="/static/img/penalty-bg.jpg" alt="" class="penalty-bg-img" loading="lazy" />
+              <div class="penalty-stage-scrim" aria-hidden="true"></div>
+              <div class="penalty-pitch-turf" aria-hidden="true"></div>
+
+              <!-- Toza real darvoza (matnli nishonlarsiz) -->
+              <div id="penaltyGoalWrap" class="penalty-goal-wrap">
+                <svg class="penalty-goal-svg" viewBox="0 0 560 230" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="penalty-net-lines" stroke="rgba(255,255,255,0.22)" stroke-width="1">
+                    <path d="M40 20 V215 M80 20 V215 M120 20 V215 M160 20 V215 M200 20 V215 M240 20 V215 M280 20 V215 M320 20 V215 M360 20 V215 M400 20 V215 M440 20 V215 M480 20 V215 M520 20 V215" />
+                    <path d="M22 48 H538 M22 82 H538 M22 116 H538 M22 150 H538 M22 184 H538" />
+                  </g>
+                  <path d="M18 220 V18 H542 V220" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M18 18 L34 32 H526 L542 18" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                </svg>
+
+                <!-- Dobby Darvozabon (/static/img/dobby-gk.webp — oyoqlari darvoza chizig'ida) -->
+                <div id="dobbyKeeper" class="dobby-keeper is-idle" aria-hidden="true">
+                  <img
+                    id="dobbyGkImg"
+                    src="/static/img/dobby-gk.webp"
+                    alt="Dobby darvozabon"
+                    class="dobby-gk-img"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <svg class="dobby-gk-svg hidden" viewBox="0 0 120 130" width="110" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="dgkSkin" x1="36" y1="16" x2="84" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fde3c4" />
+                        <stop offset="100%" stop-color="#eab98a" />
+                      </linearGradient>
+                      <linearGradient id="dgkKit" x1="34" y1="54" x2="86" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#16a34a" />
+                        <stop offset="100%" stop-color="#0b3722" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M38 35 L8 20 L27 46 Z" fill="url(#dgkSkin)" stroke="#a16c42" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M82 35 L112 20 L93 46 Z" fill="url(#dgkSkin)" stroke="#a16c42" stroke-width="1.5" stroke-linejoin="round" />
+                    <ellipse cx="60" cy="36" rx="22" ry="20" fill="url(#dgkSkin)" stroke="#a16c42" stroke-width="1.5" />
+                    <ellipse cx="51" cy="34" rx="5.8" ry="6.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.2" />
+                    <circle cx="51.5" cy="34.5" r="3.2" fill="#15803d" />
+                    <circle cx="52.6" cy="33" r="1.2" fill="#ffffff" />
+                    <ellipse cx="69" cy="34" rx="5.8" ry="6.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.2" />
+                    <circle cx="68.5" cy="34.5" r="3.2" fill="#15803d" />
+                    <circle cx="69.6" cy="33" r="1.2" fill="#ffffff" />
+                    <path d="M60 36 L63 42 L58 43" stroke="#a16c42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M52 47 Q60 52 68 47" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                    <path d="M36 64 L16 48" stroke="#15803d" stroke-width="11" stroke-linecap="round" />
+                    <path d="M84 64 L104 48" stroke="#15803d" stroke-width="11" stroke-linecap="round" />
+                    <rect x="5" y="37" width="18" height="20" rx="6" fill="#facc15" stroke="#854d0e" stroke-width="1.6" />
+                    <rect x="97" y="37" width="18" height="20" rx="6" fill="#facc15" stroke="#854d0e" stroke-width="1.6" />
+                    <path d="M38 56 H82 L86 96 H34 Z" fill="url(#dgkKit)" stroke="#062617" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M48 56 L60 66 L72 56" fill="none" stroke="#facc15" stroke-width="2.5" />
+                    <text x="60" y="84" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="800" font-family="Inter, sans-serif">00</text>
+                    <rect x="38" y="96" width="44" height="14" rx="4" fill="#0f172a" />
+                    <rect x="44" y="110" width="11" height="15" rx="4" fill="#16a34a" />
+                    <rect x="65" y="110" width="11" height="15" rx="4" fill="#16a34a" />
+                  </svg>
+                  <span class="dobby-gk-shadow" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- Surish paytida ko'rinadigan nuqtali traektoriya va zarba kuchi -->
+              <svg id="penaltyAimSvg" class="penalty-aim-svg hidden" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path id="penaltyAimPath" d="" fill="none" stroke="#fef08a" stroke-width="0.9" stroke-dasharray="2.2 1.8" stroke-linecap="round" />
+                <circle id="penaltyAimRing" cx="50" cy="30" r="2.6" fill="rgba(250, 204, 21, 0.25)" stroke="#fef08a" stroke-width="0.8" />
+              </svg>
+
+              <div id="penaltyPowerPill" class="penalty-power-pill hidden" aria-hidden="true">
+                <span>Kuch</span>
+                <div class="penalty-power-track">
+                  <div id="penaltyPowerFill" class="penalty-power-fill" style="width: 0%"></div>
+                </div>
+                <strong id="penaltyPowerVal">0%</strong>
+              </div>
+
+              <!-- Zarba natijasi banneri -->
+              <div id="penaltyResultBanner" class="penalty-result-banner hidden" role="status"></div>
+
+              <!-- Surish ishorasi (1-zarbadan oldin) -->
+              <div id="penaltySwipeGuide" class="penalty-swipe-guide" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <line x1="12" y1="19" x2="12" y2="5" />
+                  <polyline points="5 12 12 5 19 12" />
+                </svg>
+                <span>To‘pni darvozaga qarab suring</span>
+              </div>
+
+              <!-- Futbol to'pi (11 metrlik nuqtada — /static/img/ball.png yoki realistik 3D to'p) -->
+              <div class="penalty-spot" aria-hidden="true"></div>
+              <div id="penaltyBall" class="penalty-ball" role="button" tabindex="0" aria-label="Zarba berish uchun to‘pni darvoza tomon suring">
+                <img
+                  src="/static/img/ball.png"
+                  alt=""
+                  class="penalty-ball-img hidden"
+                  onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                  onerror="this.remove();"
+                />
+                <svg class="penalty-ball-svg" viewBox="0 0 64 64" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="ballSphere3d" cx="34%" cy="28%" r="72%" fx="30%" fy="24%">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="46%" stop-color="#f1f5f9" />
+                      <stop offset="78%" stop-color="#cbd5e1" />
+                      <stop offset="100%" stop-color="#64748b" />
+                    </radialGradient>
+                    <radialGradient id="ballPatchDark" cx="35%" cy="30%" r="75%">
+                      <stop offset="0%" stop-color="#334155" />
+                      <stop offset="55%" stop-color="#1e293b" />
+                      <stop offset="100%" stop-color="#020617" />
+                    </radialGradient>
+                    <radialGradient id="ballRimAO" cx="50%" cy="50%" r="50%">
+                      <stop offset="68%" stop-color="rgba(15,23,42,0)" />
+                      <stop offset="90%" stop-color="rgba(15,23,42,0.22)" />
+                      <stop offset="100%" stop-color="rgba(6,38,23,0.48)" />
+                    </radialGradient>
+                    <radialGradient id="ballGloss" cx="36%" cy="24%" r="36%">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.88)" />
+                      <stop offset="60%" stop-color="rgba(255,255,255,0.22)" />
+                      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                    </radialGradient>
+                    <clipPath id="ballClip3d">
+                      <circle cx="32" cy="32" r="29" />
+                    </clipPath>
+                  </defs>
+                  <circle cx="32" cy="32" r="29" fill="url(#ballSphere3d)" />
+                  <g clip-path="url(#ballClip3d)">
+                    <!-- Chiziqli tikuvlar (curved seams) -->
+                    <path d="M32 20 L32 8 M43 28 L55 23 M39 41 L47 52 M25 41 L17 52 M21 28 L9 23" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M18 11 Q32 6 46 11 M55 23 Q58 37 51 49 M17 52 Q32 57 47 52 M9 23 Q6 37 13 49" stroke="#94a3b8" stroke-width="1.2" fill="none" opacity="0.7" />
+                    <!-- Markaziy va chetki qora 5-burchaklar (3D hajmli) -->
+                    <polygon points="32,19 43,27 39,40 25,40 21,27" fill="url(#ballPatchDark)" stroke="#0f172a" stroke-width="0.9" stroke-linejoin="round" />
+                    <polygon points="32,2 41,7 38,11 26,11 23,7" fill="url(#ballPatchDark)" />
+                    <polygon points="60,21 53,24 54,34 62,33" fill="url(#ballPatchDark)" />
+                    <polygon points="4,21 11,24 10,34 2,33" fill="url(#ballPatchDark)" />
+                    <polygon points="50,55 46,48 54,44 59,50" fill="url(#ballPatchDark)" />
+                    <polygon points="14,55 18,48 10,44 5,50" fill="url(#ballPatchDark)" />
+                    <!-- Pastki maysa yorug'ligi va soyasi + yuqori yaltiroq effekt -->
+                    <circle cx="32" cy="32" r="29" fill="url(#ballRimAO)" />
+                    <ellipse cx="24" cy="19" rx="13" ry="8.5" transform="rotate(-24 24 19)" fill="url(#ballGloss)" />
+                  </g>
+                  <circle cx="32" cy="32" r="29" stroke="rgba(15,23,42,0.42)" stroke-width="1.4" />
+                </svg>
+              </div>
+
+              <!-- Seriya yakuni oynasi -->
+              <div id="penaltyFinishOverlay" class="penalty-finish-overlay hidden">
+                <div class="penalty-finish-box">
+                  <span id="penaltyFinishBadge" class="fanzone-pill">Seriya yakunlandi</span>
+                  <h3 id="penaltyFinishTitle">Ajoyib g‘alaba!</h3>
+                  <p id="penaltyFinishDesc"></p>
+                  <button id="penaltyResetBtn" type="button" class="btn btn-primary btn-shimmer">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="1 4 1 10 7 10" />
+                      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                    </svg>
+                    <span>Qayta o‘ynash</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="penalty-footer-bar">
+              <span id="penaltyTurnNote" class="penalty-turn-note">1-zarba (5 tadan): to‘pni ushlab darvoza tomon suring</span>
+              <button id="penaltyRestartBarBtn" type="button" class="btn btn-outline btn-xs">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10" />
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                </svg>
+                <span>Qayta o‘ynash</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Muxlislar Podiumi (Top-3 Leaderboard) -->
+          <article id="leaderboardCard" class="card leaderboard-card reveal-card" style="--reveal-delay: 150ms">
+            <div class="card-header compact-head">
+              <div>
+                <h2 class="card-title">Muxlislar podiumi</h2>
+                <p class="card-sub">GOALWARTS Coin bo‘yicha jonli reyting</p>
+              </div>
+              <span class="count-pill">Top muxlislar</span>
+            </div>
+            <div id="podiumVisual" class="podium-stage"></div>
+            <ul id="leaderboardList" class="leaderboard-list"></ul>
+          </article>
+        </div>
+
+        <!-- 3. Tur Hisobini Toping (Match Predictor) -->
+        <article id="predictorSection" class="card predictor-card reveal-card" style="--reveal-delay: 190ms">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Tur hisobini toping (Match Predictor)</h2>
+              <p class="card-sub">Uchrashuv hisobini (0–9) taxmin qiling: saqlash uchun +75 GC, aniq natija uchun +200 GC bonus</p>
+            </div>
+            <span id="predictorCountBadge" class="count-pill">0 bashorat</span>
+          </div>
+          <div id="predictorGrid" class="predictor-grid">
+            <div class="empty-cell">Uchrashuvlar yuklanmoqda...</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">
+          <img
+            src="/static/goalwarts2.jpg"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/goalwarts-logo.jpg';}"
+            alt="GOALWARTS gerbi"
+            class="footer-logo-img"
+            width="28"
+            height="28"
+          />
+          <span><strong>GOALWARTS</strong> — Havaskor Futbol Tizimi</span>
+        </span>
+        <span>2026</span>
+      </div>
+    </footer>
+
+    <!-- ==================== DOBBY — GOALWARTS AI FUTBOL AGENTI + MASKOT ==================== -->
+    <div id="robotWidget" class="robot-widget" aria-label="Dobby — GOALWARTS Futbol Agenti">
+      <section id="assistantPanel" class="assistant-panel hidden" aria-label="Dobby AI chat oynasi">
+        <div class="assistant-header">
+          <div class="assistant-header-brand">
+            <span class="assistant-avatar-badge" aria-hidden="true">
+              <img
+                src="/static/goalwarts2.jpg"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/goalwarts-logo.jpg';}"
+                alt="GOALWARTS"
+                class="assistant-logo-img"
+                width="34"
+                height="34"
+              />
+            </span>
+            <div>
+              <h3 class="assistant-title">Dobby — GOALWARTS</h3>
+              <p class="assistant-sub">AI Futbol Agenti</p>
+            </div>
+          </div>
+          <button id="closeAssistantBtn" type="button" class="icon-btn assistant-close-btn" aria-label="Yopish">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </div>
+
+        <div id="assistantMessages" class="assistant-messages"></div>
+
+        <div class="assistant-chips" aria-label="Tezkor savollar">
+          <button type="button" class="assistant-chip" data-ask="Eng kuchli hujum qaysi jamoada?">Eng kuchli hujum</button>
+          <button type="button" class="assistant-chip" data-ask="Turnir jadvalini tahlil qilib ber">Jadval tahlili</button>
+          <button type="button" class="assistant-chip" data-ask="Samarqand United tarkibi va natijalarini ayt">Samarqand United</button>
+          <button type="button" class="assistant-chip" data-ask="Premyer Liga va Ronaldu haqida qisqa ma'lumot ber">Jahon futboli</button>
+        </div>
+
+        <form id="assistantForm" class="assistant-input-row">
+          <input
+            type="text"
+            id="assistantInput"
+            placeholder="Dobbyga savol yozing (GOALWARTS yoki jahon futboli)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm assistant-send-btn" aria-label="Yuborish">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <div class="robot-dock">
+        <!-- Dobby tepasidan chiqib 5 soniyada silliq yig'iluvchi nutq pufagi (kartalarni yopmaydi) -->
+        <div id="robotSpeechBubble" class="robot-bubble is-collapsed" role="button" tabindex="0">
+          <span id="robotBubbleText" class="robot-bubble-text">Salom! Men Dobby — jadvalni tahlil qilaymi?</span>
+          <button id="dismissBubbleBtn" type="button" class="bubble-close-btn" aria-label="Xabarni yashirish">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </div>
+
+        <button id="robotMascotBtn" type="button" class="robot-mascot-btn" aria-label="Dobby AI futbol agentini ochish">
+          <span class="robot-floor-shadow" aria-hidden="true"></span>
+
+          <!-- /static/img/dobby-mascot.webp (shaffof fonli Dobby maskoti) -->
+          <img
+            id="dobbyMascotImg"
+            src="/static/img/dobby-mascot.webp"
+            alt="Dobby GOALWARTS maskoti"
+            class="dobby-mascot-img"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg class="robot-svg dobby-mascot-svg hidden" viewBox="0 0 116 118" width="84" height="86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="dmSkin" x1="32" y1="16" x2="84" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde3c4" />
+                <stop offset="100%" stop-color="#e7b483" />
+              </linearGradient>
+              <linearGradient id="dmEmerald" x1="28" y1="54" x2="88" y2="104" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#16a34a" />
+                <stop offset="60%" stop-color="#15803d" />
+                <stop offset="100%" stop-color="#0b3722" />
+              </linearGradient>
+              <linearGradient id="dmGold" x1="40" y1="6" x2="76" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#ca8a04" />
+              </linearGradient>
+            </defs>
+
+            <g class="robot-float-group">
+              <!-- Chap va o'ng qo'l -->
+              <g class="robot-arm-left">
+                <path d="M35 68 C25 71 21 79 26 85 C29 89 35 86 38 80" fill="url(#dmSkin)" stroke="#b98a5e" stroke-width="1.4" />
+                <circle cx="33" cy="68" r="5" fill="url(#dmEmerald)" />
+              </g>
+              <g class="robot-arm-right">
+                <path d="M81 68 C92 62 98 53 94 46 C91 42 84 46 81 55" fill="url(#dmSkin)" stroke="#b98a5e" stroke-width="1.4" />
+                <circle cx="83" cy="68" r="5" fill="url(#dmEmerald)" />
+              </g>
+
+              <!-- GOALWARTS futbol formasi va oltin qalqon -->
+              <path d="M35 61 H81 L86 94 C86 98 82 101 77 101 H39 C34 101 30 98 30 94 Z" fill="url(#dmEmerald)" stroke="#062617" stroke-width="1.6" />
+              <path d="M47 61 L58 70 L69 61" fill="none" stroke="url(#dmGold)" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M58 72 L65 75 V80.5 C65 85 62 88 58 89.5 C54 88 51 85 51 80.5 V75 Z" fill="#0b3722" stroke="url(#dmGold)" stroke-width="1.6" />
+              <circle cx="58" cy="80.5" r="2.6" fill="#fde047" />
+              <!-- Butsalar -->
+              <rect x="42" y="101" width="11" height="10" rx="4" fill="#0f172a" />
+              <rect x="63" y="101" width="11" height="10" rx="4" fill="#0f172a" />
+
+              <!-- Dobby boshi va mashhur quloqlari -->
+              <g class="robot-head-group">
+                <path d="M36 37 L6 23 L26 48 Z" fill="url(#dmSkin)" stroke="#b98a5e" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M80 37 L110 23 L90 48 Z" fill="url(#dmSkin)" stroke="#b98a5e" stroke-width="1.5" stroke-linejoin="round" />
+                <ellipse cx="58" cy="39" rx="23" ry="21" fill="url(#dmSkin)" stroke="#b98a5e" stroke-width="1.5" />
+                <!-- Yulduzli peshona bog'ichi (GOALWARTS) -->
+                <path d="M38 28 Q58 22 78 28" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                <circle cx="58" cy="25" r="3" fill="url(#dmGold)" />
+
+                <g class="robot-eyes-normal">
+                  <ellipse cx="48.5" cy="39" rx="6" ry="6.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2" />
+                  <circle cx="49" cy="39.5" r="3.4" fill="#15803d" />
+                  <circle cx="50.4" cy="37.8" r="1.3" fill="#ffffff" />
+                  <ellipse cx="67.5" cy="39" rx="6" ry="6.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2" />
+                  <circle cx="67" cy="39.5" r="3.4" fill="#15803d" />
+                  <circle cx="68.4" cy="37.8" r="1.3" fill="#ffffff" />
+                </g>
+
+                <g class="robot-eyes-happy">
+                  <path d="M43 40 Q48.5 32 54 40" stroke="#15803d" stroke-width="3" stroke-linecap="round" fill="none" />
+                  <path d="M62 40 Q67.5 32 73 40" stroke="#15803d" stroke-width="3" stroke-linecap="round" fill="none" />
+                </g>
+
+                <path d="M58 41 L61 46.5 L56 47.5" stroke="#a16c42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M50 51.5 Q58 56.5 66 51.5" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 3D PERSPEKTIVALI MAYDON + ZAXIRA O'RINDIG'I + JONLI SWAP ==================== -->
+  <div id="pitchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pitchTeamName">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div class="pitch-header-info">
+          <div id="pitchTeamCrest" class="pitch-crest-slot"></div>
+          <div>
+            <h2 id="pitchTeamName" class="modal-title">Jamoa tarkibi</h2>
+            <p id="pitchTeamMeta" class="modal-sub">Yuklanmoqda...</p>
+          </div>
+        </div>
+
+        <div class="pitch-header-actions">
+          <div class="pitch-mode-switch" role="group" aria-label="Maydon ko'rinishi">
+            <button id="view3dBtn" type="button" class="mode-chip active">3D Stadion</button>
+            <button id="view2dBtn" type="button" class="mode-chip">2D Klassik</button>
+          </div>
+          <button id="toggleLinksBtn" type="button" class="btn btn-outline btn-sm active-toggle" title="Taktik aloqa chiziqlarini ko'rsatish">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="5" cy="18" r="2.5" />
+              <circle cx="19" cy="6" r="2.5" />
+              <circle cx="12" cy="12" r="2.5" />
+              <line x1="7" y1="16.5" x2="10" y2="13.5" />
+              <line x1="14" y1="10.5" x2="17" y2="7.5" />
+            </svg>
+            <span>Aloqalar</span>
+          </button>
+          <button id="resetPositionsBtn" type="button" class="btn btn-outline btn-sm hidden" title="O'yinchilarni asl sxemaga qaytarish">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            <span>Asl sxema</span>
+          </button>
+          <button id="pitchAddPlayerBtn" type="button" class="btn btn-primary btn-sm hidden">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+            <span>O‘yinchi qo‘shish</span>
+          </button>
+          <button id="closePitchBtn" type="button" class="icon-btn" aria-label="Yopish">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Jonli almashtirish (swap) faol bo'lganda ko'rinadigan ko'rsatma satri -->
+      <div id="swapActiveBanner" class="swap-active-banner hidden" role="status">
+        <div class="swap-banner-text">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="17 1 21 5 17 9" />
+            <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+            <polyline points="7 23 3 19 7 15" />
+            <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+          </svg>
+          <span id="swapBannerMsg">Almashtirish rejimi faol</span>
+        </div>
+        <button id="cancelSwapBtn" type="button" class="btn btn-outline btn-xs">Bekor qilish</button>
+      </div>
+
+      <div class="pitch-layout">
+        <div class="pitch-stage-wrap">
+          <div class="pitch-perspective-stage">
+            <div id="tacticalPitch" class="football-pitch is-tilted">
+              <div class="pitch-floodlights" aria-hidden="true"></div>
+              <div class="pitch-watermark" aria-hidden="true">GOALWARTS</div>
+
+              <svg class="pitch-markings" viewBox="0 0 400 540" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="166" y="4" width="68" height="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.88)" stroke-width="1.8" />
+                <path d="M174 4V18M182 4V18M190 4V18M198 4V18M206 4V18M214 4V18M222 4V18M230 4V18M166 11H234" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+                <rect x="166" y="522" width="68" height="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.88)" stroke-width="1.8" />
+                <path d="M174 522V536M182 522V536M190 522V536M198 522V536M206 522V536M214 522V536M222 522V536M230 522V536M166 529H234" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+                <rect x="16" y="18" width="368" height="504" rx="2" fill="none" stroke="rgba(255,255,255,0.86)" stroke-width="2.2" />
+                <line x1="16" y1="270" x2="384" y2="270" stroke="rgba(255,255,255,0.82)" stroke-width="2" />
+                <circle cx="200" cy="270" r="48" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="2" />
+                <circle cx="200" cy="270" r="3.5" fill="#ffffff" />
+                <rect x="96" y="18" width="208" height="80" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="2" />
+                <rect x="144" y="18" width="112" height="30" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="1.8" />
+                <circle cx="200" cy="70" r="2.6" fill="#ffffff" />
+                <path d="M 162 98 A 42 42 0 0 0 238 98" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="2" />
+                <rect x="96" y="442" width="208" height="80" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="2" />
+                <rect x="144" y="492" width="112" height="30" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="1.8" />
+                <circle cx="200" cy="470" r="2.6" fill="#ffffff" />
+                <path d="M 162 442 A 42 42 0 0 1 238 442" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="2" />
+                <path d="M 16 30 A 12 12 0 0 0 28 18" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" />
+                <path d="M 372 18 A 12 12 0 0 0 384 30" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" />
+                <path d="M 16 510 A 12 12 0 0 1 28 522" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" />
+                <path d="M 372 522 A 12 12 0 0 1 384 510" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" />
+              </svg>
+
+              <svg id="pitchLinksSvg" class="pitch-links-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+              <div id="pitchZoneLabels" class="pitch-zone-labels">
+                <span class="pitch-line-label line-fwd">Hujum</span>
+                <span class="pitch-line-label line-mid">Markaz</span>
+                <span class="pitch-line-label line-def">Himoya</span>
+                <span class="pitch-line-label line-gk">Darvoza</span>
+              </div>
+
+              <div id="pitchPlayersLayer" class="pitch-players-layer"></div>
+            </div>
+          </div>
+
+          <p id="pitchHintText" class="pitch-hint-text">
+            Maydonda maksimal 5 nafar asosiy o‘yinchi ko‘rinadi — kartaga bosing, sudrab joylashtiring yoki zaxiradan almashtiring
+          </p>
+
+          <!-- ZAXIRA O'RINDIG'I (Maydon ostida) -->
+          <section id="pitchBenchSection" class="bench-section" aria-label="Zaxira o'rindig'i">
+            <div class="bench-header">
+              <div class="bench-title-wrap">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5" />
+                  <line x1="2" y1="18" x2="22" y2="18" />
+                  <line x1="6" y1="18" x2="6" y2="21" />
+                  <line x1="18" y1="18" x2="18" y2="21" />
+                </svg>
+                <h3>Zaxira o‘rindig‘i</h3>
+              </div>
+              <span id="benchCountBadge" class="count-pill">0 zaxira</span>
+            </div>
+            <div id="pitchBenchGrid" class="bench-grid"></div>
+          </section>
+        </div>
+
+        <div class="pitch-side-panel">
+          <div id="playerSpotlight" class="player-spotlight hidden"></div>
+
+          <div class="roster-section">
+            <div class="roster-head">
+              <h3 id="rosterSectionTitle">To‘liq tarkib</h3>
+              <span id="pitchCountBadge" class="count-pill">0 o‘yinchi</span>
+            </div>
+            <div id="rosterTabs" class="roster-team-tabs hidden">
+              <button id="rosterTabHome" type="button" class="roster-tab active">Mezbon</button>
+              <button id="rosterTabAway" type="button" class="roster-tab">Mehmon</button>
+            </div>
+            <div class="table-wrap roster-scroll">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th class="col-pos">№</th>
+                    <th>O‘yinchi</th>
+                    <th>Holat</th>
+                  </tr>
+                </thead>
+                <tbody id="pitchRosterBody">
+                  <tr><td colspan="3" class="empty-cell">Yuklanmoqda...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HISOB KIRITISH ==================== -->
+  <div id="scoreModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="scoreModalTitle" class="modal-title">Hisob kiritish</h2>
+        <button id="closeScoreBtn" type="button" class="icon-btn" aria-label="Yopish">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <form id="scoreForm" class="stack-form">
+        <input type="hidden" id="scoreMatchId" />
+        <div class="score-editor">
+          <div class="score-side">
+            <div id="scoreHomeCrest" class="score-crest"></div>
+            <strong id="scoreHomeName" class="score-club-name">Mezbon</strong>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-step-target="scoreHomeInput" data-step="-1">-</button>
+              <input type="number" id="scoreHomeInput" min="0" max="99" value="0" required />
+              <button type="button" class="stepper-btn" data-step-target="scoreHomeInput" data-step="1">+</button>
+            </div>
+          </div>
+
+          <span class="score-sep">:</span>
+
+          <div class="score-side">
+            <div id="scoreAwayCrest" class="score-crest"></div>
+            <strong id="scoreAwayName" class="score-club-name">Mehmon</strong>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-step-target="scoreAwayInput" data-step="-1">-</button>
+              <input type="number" id="scoreAwayInput" min="0" max="99" value="0" required />
+              <button type="button" class="stepper-btn" data-step-target="scoreAwayInput" data-step="1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-shimmer btn-block">Natijani saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER DRAWER: BOSHQARUV PANELI (ORGANIZER / ADMIN) ==================== -->
+  <div id="manageModal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+    <aside class="manage-drawer">
+      <div class="drawer-header">
+        <div>
+          <h2 id="manageModalTitle" class="modal-title">Musobaqa boshqaruvi</h2>
+          <p class="modal-sub">Jamoalar, tarkiblar, turnir va o‘yinlarni boshqaring</p>
+        </div>
+        <button id="closeManageBtn" type="button" class="icon-btn" aria-label="Yopish">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div id="manageDrawerTabs" class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab active" data-manage-tab="team">Jamoa</button>
+        <button type="button" class="drawer-tab" data-manage-tab="player">O‘yinchi</button>
+        <button type="button" class="drawer-tab" data-manage-tab="tournament">Turnir</button>
+        <button type="button" class="drawer-tab" data-manage-tab="match">Uchrashuv</button>
+      </div>
+
+      <div class="drawer-body">
+        <form id="teamForm" class="stack-form">
+          <div class="field">
+            <label for="teamName">Jamoa nomi</label>
+            <input type="text" id="teamName" placeholder="Masalan: Sug‘diyona Stars" required />
+          </div>
+          <div class="field">
+            <label for="teamCity">Shahar</label>
+            <input type="text" id="teamCity" placeholder="Samarqand" value="Samarqand" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-shimmer btn-block">Jamoa qo‘shish</button>
+        </form>
+
+        <form id="tournamentForm" class="stack-form hidden">
+          <div class="field">
+            <label for="tourName">Turnir nomi</label>
+            <input type="text" id="tourName" placeholder="Masalan: Samarqand Kuzgi Kubogi" required />
+          </div>
+          <div class="field">
+            <label for="tourSeason">Mavsum</label>
+            <input type="text" id="tourSeason" placeholder="2026" value="2026" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-shimmer btn-block">Turnir yaratish</button>
+        </form>
+
+        <form id="playerForm" class="stack-form hidden">
+          <div class="field">
+            <label for="playerTeamSelect">Jamoa</label>
+            <select id="playerTeamSelect" required></select>
+          </div>
+          <div class="field">
+            <label for="playerName">Ism va familiya</label>
+            <input type="text" id="playerName" placeholder="Masalan: Temurbek Ismoilov" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="playerNumber">Raqam (1-99)</label>
+              <input type="number" id="playerNumber" min="1" max="99" placeholder="10" required />
+            </div>
+            <div class="field">
+              <label for="playerPos">Pozitsiya</label>
+              <select id="playerPos" required>
+                <option value="Darvozabon">Darvozabon</option>
+                <option value="Himoyachi">Himoyachi</option>
+                <option value="Yarim himoyachi">Yarim himoyachi</option>
+                <option value="Hujumchi" selected>Hujumchi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Tarkibdagi o‘rni</label>
+            <div id="playerStarterSwitch" class="starter-role-switch" role="radiogroup" aria-label="Tarkibdagi o'rni">
+              <button type="button" id="roleStarterBtn" class="starter-role-btn active" data-starter-val="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span>Asosiy tarkib</span>
+              </button>
+              <button type="button" id="roleSubBtn" class="starter-role-btn" data-starter-val="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5" />
+                  <line x1="2" y1="18" x2="22" y2="18" />
+                </svg>
+                <span>Zaxira</span>
+              </button>
+            </div>
+            <p id="playerRoleAutoHint" class="field-hint-note">Asosiy tarkibda maksimal 5 nafar o‘yinchi maydonga tushadi.</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-shimmer btn-block">O‘yinchi qo‘shish</button>
+        </form>
+
+        <form id="matchForm" class="stack-form hidden">
+          <div class="field">
+            <label for="homeTeamSelect">Mezbon jamoa</label>
+            <select id="homeTeamSelect" required></select>
+          </div>
+          <div class="field">
+            <label for="awayTeamSelect">Mehmon jamoa</label>
+            <select id="awayTeamSelect" required></select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-shimmer btn-block">Uchrashuv belgilash</button>
+        </form>
+
+        <div id="drawerAdminShortcut" class="drawer-admin-box hidden">
+          <div class="drawer-admin-info">
+            <strong>Foydalanuvchi rollari</strong>
+            <span>Muxlislarga Tashkilotchi yoki Admin huquqini bering</span>
+          </div>
+          <button id="drawerOpenUsersBtn" type="button" class="btn btn-outline btn-sm">Rollarni boshqarish</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MODAL: FOYDALANUVCHILAR VA ROLLAR (FAQAT ADMIN) ==================== -->
+  <div id="usersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="usersModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="usersModalTitle" class="modal-title">Foydalanuvchilar va rollar</h2>
+          <p class="modal-sub">Tashkilotchi yoki administrator huquqini tayinlang</p>
+        </div>
+        <button id="closeUsersBtn" type="button" class="icon-btn" aria-label="Yopish">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div class="table-wrap users-table-wrap">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Foydalanuvchi</th>
+              <th>Elektron pochta</th>
+              <th>Rol</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr><td colspan="3" class="empty-cell">Yuklanmoqda...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TEZKOR QIDIRUV (iGOLF USLUBIDA, Ctrl+K) ==================== -->
+  <div id="quickSearchModal" class="modal-backdrop search-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Tezkor qidiruv">
+    <div class="quick-search-dialog">
+      <div class="quick-search-bar">
+        <svg class="icon quick-search-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          id="quickSearchInput"
+          placeholder="Jamoa, futbolchi (masalan: Ronaldo, Shomurodov) yoki uchrashuv qidiring..."
+          autocomplete="off"
+        />
+        <kbd class="search-esc-kbd">ESC</kbd>
+        <button id="closeQuickSearchBtn" type="button" class="icon-btn" aria-label="Qidiruvni yopish">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div id="quickSearchTabs" class="quick-search-filters" role="tablist">
+        <button type="button" class="qs-filter-btn active" data-qs-cat="all">Barchasi</button>
+        <button type="button" class="qs-filter-btn" data-qs-cat="teams">Jamoalar</button>
+        <button type="button" class="qs-filter-btn" data-qs-cat="players">O‘yinchilar</button>
+        <button type="button" class="qs-filter-btn" data-qs-cat="matches">Uchrashuvlar</button>
+      </div>
+
+      <div id="quickSearchResults" class="quick-search-results">
+        <div class="empty-cell">Qidirish uchun matn kiriting...</div>
+      </div>
+
+      <div class="quick-search-footer">
+        <span>Jamoa yoki o‘yinchiga bosish — to‘g‘ridan-to‘g‘ri 3D Maydonni ochadi</span>
+        <span><strong>Ctrl + K</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
